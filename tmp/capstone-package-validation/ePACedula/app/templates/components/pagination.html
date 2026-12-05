@@ -1,6 +1,0 @@
-{% if table_page %}
-<nav class="record-pagination" aria-label="Record pages">
-  <span>{{ table_page.total }} record{{ '' if table_page.total == 1 else 's' }}{% if table_page.total %} · Showing {{ (table_page.page - 1) * table_page.per_page + 1 }}–{{ [table_page.page * table_page.per_page, table_page.total]|min }}{% endif %}</span>
-  <div>{% if table_page.has_prev %}<a class="button small secondary" href="{{ page_url(table_page.prev_num) }}" data-live-navigation>Previous</a>{% endif %}<span>Page {{ table_page.page }} of {{ [table_page.pages, 1]|max }}</span>{% if table_page.has_next %}<a class="button small secondary" href="{{ page_url(table_page.next_num) }}" data-live-navigation>Next</a>{% endif %}</div>
-</nav>
-{% endif %}

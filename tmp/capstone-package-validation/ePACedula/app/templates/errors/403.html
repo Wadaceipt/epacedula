@@ -1,1 +1,0 @@
-{% extends 'base.html' %}{% block title %}Access denied{% endblock %}{% block content %}<div class="error-page"><strong>403</strong><h1>Access denied</h1><p>Your account does not have the server-side role required for this resource.</p><a class="button" href="{{ url_for('auth.landing') }}">Return home</a></div>{% endblock %}

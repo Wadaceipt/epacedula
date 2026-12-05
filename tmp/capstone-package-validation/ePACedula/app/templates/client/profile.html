@@ -1,5 +1,0 @@
-{% extends 'base.html' %}
-{% from 'components/forms.html' import field %}
-{% from 'components/address.html' import address_fields %}
-{% block title %}My profile{% endblock %}
-{% block content %}<div class="client-wrap form-page"><div class="page-heading"><span class="eyebrow">My account</span><h1>Personal profile</h1><p>Keep your contact information and address up to date for future applications.</p></div><form method="post" class="panel form-panel" novalidate>{{ form.hidden_tag() }}<div class="profile-summary"><span class="avatar large">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</span><div><h2>{{ current_user.full_name }}</h2><p>{{ current_user.email }}</p></div></div><div class="form-grid">{{ field(form.occupation) }}{{ field(form.mobile_number) }}</div><hr><h2>Address in Aborlan</h2>{{ address_fields(form) }}<div class="form-actions">{{ form.submit(class_='button') }}</div></form></div>{% endblock %}

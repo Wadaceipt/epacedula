@@ -1,5 +1,0 @@
-{% from 'components/icons.html' import icon %}
-<div class="verification-result result-{{ result|lower }}">
-  <div class="result-icon">{% if result == 'VALID' %}{{ icon('circle-check', 'ui-icon', 25) }}{% elif result in ['REVOKED','EXPIRED'] %}{{ icon('triangle-alert', 'ui-icon', 25) }}{% else %}{{ icon('x', 'ui-icon', 25) }}{% endif %}</div>
-  <div><span class="eyebrow">Verification result</span><h2>{{ result|replace('_',' ')|title }}</h2>{% if record %}<p class="result-summary">This serial number is present in the ePACedula registry.</p><dl><div><dt>Cedula serial</dt><dd>{{ record.reference_number }}</dd></div><div><dt>Issue date</dt><dd>{{ record.issue_date.strftime('%B %d, %Y') }}</dd></div><div><dt>Valid until</dt><dd>{{ record.valid_until.strftime('%B %d, %Y') }}</dd></div><div><dt>Issuing office</dt><dd>{{ record.office.name }}</dd></div><div><dt>Document holder</dt><dd>{{ record.application.client.user.first_name[0] }}. {{ record.application.client.user.last_name }}</dd></div></dl>{% else %}<p>No matching serial number was found in the certificate registry. Check the printed serial and try again.</p>{% endif %}</div>
-</div>
