@@ -1,0 +1,20 @@
+{% from 'components/icons.html' import icon %}
+{% macro field(field, hint='') %}
+<div class="form-group {{ 'has-error' if field.errors }}">
+  {{ field.label }}
+  {{ field(class_='form-control', **dict(kwargs, **{'aria-invalid': 'true' if field.errors else 'false', 'aria-describedby': field.id ~ '-help'})) }}
+  <span id="{{ field.id }}-help">{% if hint %}<small class="hint">{{ hint }}</small>{% endif %}
+  {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</span>
+</div>
+{% endmacro %}
+
+{% macro checkbox(field) %}
+<label class="check-row">{{ field() }}<span>{{ field.label.text }}</span></label>
+{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+{% endmacro %}
+
+{% macro status_badge(status) %}<span class="status status-{{ status|lower|replace('_','-') }}">{{ status|replace('_',' ')|title }}</span>{% endmacro %}
+
+{% macro empty_state(title, message, action_url='', action_label='') %}
+<div class="empty-state"><div class="empty-icon">{{ icon('inbox', 'ui-icon', 24) }}</div><h3>{{ title }}</h3><p>{{ message }}</p>{% if action_url %}<a class="button" href="{{ action_url }}">{{ icon('plus', 'button-icon', 17) }} {{ action_label }}</a>{% endif %}</div>
+{% endmacro %}

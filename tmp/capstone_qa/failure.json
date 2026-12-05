@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:5001/municipal/applications/42",
+  "body": "Skip to content\nePACedula\nElectronic Aborlan Community Tax Certificate\nManagement and Verification System\nDAILY OPERATIONS\nDashboard\nApplications\nCedula records\nPayments\nANALYTICS & CONTROL\nReports\nVerification activity\nVerify serial\nPS\nPoblacion Staff\nIssuing Officer\nBarangay Poblacion Issuing Office\nMunicipality of Aborlan, Palawan\nPS\nPoblacion Staff\nBarangay Staff\n Verify serial\nSign out\nACTIVITY CENTER\nNotifications\nLoading updates…\nMark all as read\n← Application queue\nPAL-APP-2026-000042\nSubmitted\n\nSubmitted October 09, 2026 at 08:20\n\nAPPLICANT RECORD\nIdentity and contact\nFULL NAME\nJuan Dela Cruz\nEMAIL\nclient@demo.epacedula.ph\nBIRTH DATE\nMay 18, 1992\nSEX / CIVIL STATUS\nMale / Single\nMOBILE\n09170000000\nADDRESS\nHouse 1, Arangao Street, Poblacion, Aborlan, Palawan\nDECLARATION\nApplication details\nPURPOSE\nCapstone workflow 1791534016971\nOCCUPATION\nTeacher\nTAX YEAR\n2026\nGROSS RECEIPTS\n₱0.00\nSALARIES\n₱0.00\nOTHER INCOME\n₱0.00\nASSESSMENT\n₱5.00\nCONTROLLED WORKFLOW\nAvailable actions\nInternal / decision notes\nSave internal note\nStart review\nAUDIT CONTEXT\nApplication history\nSubmitted\nJuan Dela Cruz\nOct 09, 08:20",
+  "errors": [],
+  "results": [
+    "Landing uses the reference palette and certificate illustration",
+    "Public landing has no prototype labels",
+    "Client lists are paginated in the database",
+    "Search updates results without navigation",
+    "Search retains focus and typed value",
+    "Amount sorting is live and numerical",
+    "Pagination retains live search and sort",
+    "Real database request is submitted",
+    "Other barangay cannot access application",
+    "Live search preserves barangay scoping"
+  ]
+}

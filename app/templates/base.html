@@ -1,0 +1,146 @@
+{% from 'components/icons.html' import icon %}
+{% set client_workspace = current_user.is_authenticated and current_user.has_role('CLIENT') and not current_user.has_role('ADMIN', 'OFFICER') %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#102b3a">
+  <title>{% block title %}ePACedula{% endblock %} · Aborlan, Palawan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/capstone.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/support-finance.css') }}">
+  {% if client_workspace %}<link rel="stylesheet" href="{{ url_for('static', filename='css/client-workspace.css') }}">{% endif %}
+  <link rel="icon" href="{{ url_for('static', filename='images/mark.svg') }}" type="image/svg+xml">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% if current_user.is_authenticated %}portal-shell{% else %}public-shell{% endif %}{{ ' client-workspace' if client_workspace }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {% if current_user.is_authenticated and not client_workspace %}
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <a class="brand brand-light" href="{% if current_user.has_role('ADMIN') %}{{ url_for('admin.dashboard') }}{% elif current_user.has_role('OFFICER') %}{{ url_for('municipal.dashboard') }}{% elif current_user.has_role('CLIENT') %}{{ url_for('client.dashboard') }}{% else %}{{ url_for('verifier.index') }}{% endif %}">
+      <img class="brand-image" src="{{ url_for('static', filename='images/mark-light.svg') }}" alt="" width="42" height="42">
+      <span><strong>ePACedula</strong><small>Electronic Aborlan Community Tax Certificate<br>Management and Verification System</small></span>
+    </a>
+    <div class="workspace-card">
+      <span class="workspace-avatar">{% if current_user.has_role('ADMIN') %}{{ icon('shield-check', 'ui-icon', 17) }}{% elif current_user.has_role('OFFICER') %}{{ icon('building-2', 'ui-icon', 17) }}{% elif current_user.has_role('CLIENT') %}{{ icon('user-round', 'ui-icon', 17) }}{% else %}{{ icon('badge-check', 'ui-icon', 17) }}{% endif %}</span>
+      <span><strong>{% if current_user.has_role('ADMIN') %}Municipal administration{% elif current_user.has_role('OFFICER') %}{{ current_user.office.barangay or 'Municipal treasury' if current_user.office else 'Office not assigned' }}{% elif current_user.has_role('CLIENT') %}Citizen Services{% else %}Verification Desk{% endif %}</strong><small>{% if current_user.has_role('ADMIN') %}All barangays{% elif current_user.has_role('CLIENT') and current_user.client_profile %}{{ current_user.client_profile.barangay }}{% else %}Aborlan, Palawan{% endif %}</small></span>
+      
+    </div>
+    <nav aria-label="Role-based navigation">
+      {% if current_user.has_role('OFFICER', 'ADMIN') %}
+        <div class="nav-label">Daily operations</div>
+        {% if current_user.has_role('ADMIN') %}<a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.blueprint == 'admin' and request.endpoint == 'admin.dashboard' }}"><span class="nav-icon">{{ icon('shield-check') }}</span><span>Admin overview</span></a>{% endif %}
+        <a href="{{ url_for('municipal.dashboard') }}" class="{{ 'active' if request.endpoint == 'municipal.dashboard' }}"><span class="nav-icon">{{ icon('layout-dashboard') }}</span><span>Dashboard</span></a>
+        <a href="{{ url_for('municipal.applications') }}" class="{{ 'active' if request.blueprint == 'municipal' and 'application' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('file-text') }}</span><span>Applications</span></a>
+        <a href="{{ url_for('municipal.cedulas') }}" class="{{ 'active' if request.endpoint == 'municipal.cedulas' }}"><span class="nav-icon">{{ icon('badge-check') }}</span><span>Cedula records</span></a>
+        <a href="{{ url_for('municipal.payments') }}" class="{{ 'active' if request.endpoint == 'municipal.payments' }}"><span class="nav-icon">{{ icon('wallet-cards') }}</span><span>Payments</span></a>
+        <div class="nav-label">Analytics & control</div>
+        <a href="{{ url_for('municipal.reports') }}" class="{{ 'active' if 'report' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('chart') }}</span><span>Reports</span></a>
+        <a href="{{ url_for('municipal.verification_activity') }}" class="{{ 'active' if request.endpoint == 'municipal.verification_activity' }}"><span class="nav-icon">{{ icon('activity') }}</span><span>Verification activity</span></a>
+        <a href="{{ url_for('verifier.index') }}" class="{{ 'active' if request.blueprint == 'verifier' }}"><span class="nav-icon">{{ icon('search') }}</span><span>Verify serial</span></a>
+        {% if current_user.has_role('ADMIN') %}
+          <div class="nav-label">System options</div>
+          <a href="{{ url_for('admin.users') }}" class="{{ 'active' if request.blueprint == 'admin' and 'user' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('users') }}</span><span>Users & roles</span></a>
+          <a href="{{ url_for('admin.offices') }}" class="{{ 'active' if request.blueprint == 'admin' and 'office' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('building-2') }}</span><span>Issuing offices</span></a>
+          <a href="{{ url_for('admin.locations') }}" class="{{ 'active' if request.blueprint == 'admin' and 'location' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('map-pin') }}</span><span>Address directory</span></a>
+          <a href="{{ url_for('admin.audit_logs') }}" class="{{ 'active' if request.endpoint == 'admin.audit_logs' }}"><span class="nav-icon">{{ icon('scroll-text') }}</span><span>Audit logs</span></a>
+          <a href="{{ url_for('admin.settings') }}" class="{{ 'active' if request.blueprint == 'admin' and 'setting' in request.endpoint|default('', true) }}"><span class="nav-icon">{{ icon('settings') }}</span><span>Settings</span></a>
+        {% endif %}
+      {% elif current_user.has_role('CLIENT') %}
+        <div class="nav-label">Citizen services</div>
+        <a href="{{ url_for('client.dashboard') }}" class="{{ 'active' if request.endpoint == 'client.dashboard' }}"><span class="nav-icon">{{ icon('layout-dashboard') }}</span><span>Dashboard</span></a>
+        <a href="{{ url_for('client.new_application') }}" class="{{ 'active' if request.endpoint in ['client.new_application', 'client.edit_application'] }}"><span class="nav-icon">{{ icon('plus') }}</span><span>Request eCedula</span></a>
+        <a href="{{ url_for('client.applications') }}" class="{{ 'active' if request.blueprint == 'client' and 'application' in request.endpoint|default('', true) and request.endpoint not in ['client.new_application', 'client.edit_application'] }}"><span class="nav-icon">{{ icon('file-text') }}</span><span>My applications</span></a>
+        <a href="{{ url_for('client.cedulas') }}" class="{{ 'active' if request.endpoint == 'client.cedulas' }}"><span class="nav-icon">{{ icon('badge-check') }}</span><span>My eCedulas</span></a>
+        <a href="{{ url_for('client.payments') }}" class="{{ 'active' if request.endpoint == 'client.payments' }}"><span class="nav-icon">{{ icon('wallet-cards') }}</span><span>Payments</span></a>
+        <div class="nav-label">Account & support</div>
+        <a href="{{ url_for('verifier.index') }}" class="{{ 'active' if request.blueprint == 'verifier' }}"><span class="nav-icon">{{ icon('search') }}</span><span>Verify a serial</span></a>
+        <a href="{{ url_for('client.profile') }}" class="{{ 'active' if request.endpoint == 'client.profile' }}"><span class="nav-icon">{{ icon('user-round') }}</span><span>Profile</span></a>
+        <a href="{{ url_for('client.help_page') }}" class="{{ 'active' if request.endpoint == 'client.help_page' }}"><span class="nav-icon">{{ icon('info') }}</span><span>Help center</span></a>
+      {% else %}
+        <div class="nav-label">Verification</div>
+        <a href="{{ url_for('verifier.index') }}" class="active"><span class="nav-icon">{{ icon('search') }}</span><span>Verify a serial</span></a>
+      {% endif %}
+    </nav>
+    <a class="support-nav" href="{{ url_for('support.index') }}">{{ icon('message-circle', 'inline-icon', 17) }} Messages & support</a>
+    {% if current_user.has_role('ADMIN') %}<a class="support-nav" href="{{ url_for('finance.overview') }}">{{ icon('wallet-cards', 'inline-icon', 17) }} Treasury & remittances</a>{% endif %}
+    <div class="sidebar-foot">
+      <span class="avatar">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</span>
+      <span><strong>{{ current_user.full_name }}</strong><small>{{ current_user.roles[0].name if current_user.roles else 'User' }}</small></span>
+    </div>
+  </aside>
+  {% endif %}
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      {% if current_user.is_authenticated %}
+      {% if client_workspace %}
+      <a class="brand client-brand" href="{{ url_for('client.dashboard') }}"><img class="brand-image" src="{{ url_for('static', filename='images/mark.svg') }}" alt="" width="40" height="40"><span><strong>ePACedula</strong><small>Resident services · Aborlan, Palawan</small></span></a>
+      {% else %}
+      <div class="workspace-context">
+        <button class="icon-button menu-toggle" type="button" data-toggle-sidebar aria-label="Open menu">{{ icon('menu') }}</button>
+        <span class="context-icon">{% if current_user.has_role('ADMIN') %}{{ icon('users', 'ui-icon', 25) }}{% elif current_user.has_role('OFFICER') %}{{ icon('building-2', 'ui-icon', 25) }}{% else %}{{ icon('user-round', 'ui-icon', 25) }}{% endif %}</span>
+        <div><strong>{% if current_user.has_role('ADMIN') %}Municipal Administrator{% elif current_user.has_role('OFFICER') %}{{ current_user.office.name if current_user.office else 'Issuing officer' }}{% elif current_user.has_role('CLIENT') %}Resident services{% else %}Verification Desk{% endif %}</strong><small>Municipality of Aborlan, Palawan</small></div>
+      </div>
+      {% endif %}
+      {% else %}
+      <a class="brand" href="{{ url_for('auth.landing') }}"><img class="brand-image" src="{{ url_for('static', filename='images/mark.svg') }}" alt="" width="46" height="46"><span><strong>ePACedula</strong><small>Electronic Aborlan Community Tax Certificate<br>Management and Verification System</small></span></a>
+      {% endif %}
+
+      <nav class="top-actions" aria-label="Account navigation">
+        {% if current_user.is_authenticated %}
+          <span class="live-indicator" data-live-status role="status" aria-live="polite" {{ 'hidden' if not live_page }}>Live updates</span>
+          <span class="account-identity"><span class="avatar">{{ current_user.first_name[:1] }}{{ current_user.last_name[:1] }}</span><span><strong>{{ current_user.full_name }}</strong><small>{% if current_user.has_role('ADMIN') %}Municipal Administrator{% elif current_user.has_role('OFFICER') %}{{ 'Barangay Staff' if current_user.office and current_user.office.barangay else 'Municipal Treasury' }}{% elif current_user.has_role('CLIENT') %}Resident{% else %}Verifier{% endif %}</small></span></span>
+          {% if not current_user.has_role('VERIFIER') and not client_workspace %}<a class="topbar-link" href="{{ url_for('verifier.index') }}">{{ icon('search', 'inline-icon', 15) }} Verify serial</a>{% endif %}
+          {% if client_workspace %}<button class="icon-button client-menu-toggle" type="button" data-client-menu aria-controls="clientHeaderNav" aria-expanded="false" aria-label="Open resident menu">{{ icon('menu') }}</button>{% endif %}
+          <button class="notification-button" type="button" data-notification-toggle aria-label="Notifications">{{ icon('bell') }}{% if unread_notifications %}<span>{{ unread_notifications }}</span>{% endif %}</button>
+          <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button ghost small sign-out-button" type="submit" aria-label="Sign out">{{ icon('log-out', 'button-icon', 16) }}<span>Sign out</span></button></form>
+        {% else %}
+          <a class="public-how" href="{{ url_for('auth.landing') }}#how-it-works">How it works</a>
+          <a href="{{ url_for('verifier.index') }}">Verify eCedula</a>
+          <a class="button secondary small" href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="button small" href="{{ url_for('auth.register') }}">Create account</a>
+        {% endif %}
+      </nav>
+    </div>
+    {% if client_workspace %}{% include 'client/_header_nav.html' %}{% endif %}
+  </header>
+
+  {% if current_user.is_authenticated %}
+  <aside class="notification-panel" id="notificationPanel" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">Activity center</span><h2>Notifications</h2></div><button class="icon-button" type="button" data-notification-close aria-label="Close">{{ icon('x') }}</button></div>
+    <div id="notificationList" class="notification-list"><div class="loading-state">Loading updates…</div></div>
+    <button class="button secondary full" type="button" data-read-all>{{ icon('circle-check', 'button-icon', 17) }} Mark all as read</button>
+  </aside>
+  {% endif %}
+
+  <main id="main-content" class="{% if current_user.is_authenticated %}portal-content{% else %}page-content{% endif %}" {% if live_page %}data-live-page{% endif %}>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack" aria-live="polite">{% for category, message in messages %}<div class="flash {{ category }}"><span>{{ message }}</span><button type="button" aria-label="Dismiss">{{ icon('x', 'ui-icon', 16) }}</button></div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    {% include 'components/pagination.html' %}
+  </main>
+
+  {% if client_workspace %}
+  <nav class="mobile-dock" aria-label="Client mobile navigation">
+    <a class="{{ 'active' if request.endpoint == 'client.dashboard' }}" href="{{ url_for('client.dashboard') }}">{{ icon('house') }}<span>Home</span></a>
+    <a class="{{ 'active' if 'application' in request.endpoint|default('', true) }}" href="{{ url_for('client.applications') }}">{{ icon('file-text') }}<span>Requests</span></a>
+    <a class="dock-primary" href="{{ url_for('client.new_application') }}">{{ icon('plus') }}<span>New</span></a>
+    <a class="{{ 'active' if request.endpoint == 'client.cedulas' }}" href="{{ url_for('client.cedulas') }}">{{ icon('badge-check') }}<span>eCedulas</span></a>
+    <a class="{{ 'active' if request.endpoint == 'client.profile' }}" href="{{ url_for('client.profile') }}">{{ icon('user-round') }}<span>Profile</span></a>
+  </nav>
+  {% endif %}
+
+  <div class="modal-backdrop" data-modal-backdrop hidden></div>
+  <dialog class="modal record-dialog" id="recordDialog" aria-labelledby="recordDialogTitle"><div class="modal-head"><h2 id="recordDialogTitle">Edit record</h2><button type="button" data-close-modal aria-label="Close dialog">{{ icon('x') }}</button></div><div data-record-content></div></dialog>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/live.js') }}" defer></script>
+  {% if client_workspace %}<script src="{{ url_for('static', filename='js/client-workspace.js') }}" defer></script>{% endif %}
+  {% if current_user.is_authenticated %}{% include 'support/_widget.html' %}<script src="{{ url_for('static', filename='js/support.js') }}" defer></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from 'components/forms.html' import field, checkbox %}
+{% from 'components/icons.html' import icon %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-story"><span class="eyebrow">Aborlan, Palawan</span><div><span class="auth-emblem"><img src="{{ url_for('static',filename='images/mark-light.svg') }}" alt="" width="70" height="70"></span><h1>Local services.<br>Within your reach.</h1><p>Electronic Aborlan Community Tax Certificate Management and Verification System</p><p>Your applications, payments and certificates in one place.</p></div><div class="auth-story-foot">{{ icon('building-2', 'ui-icon', 22) }}<span>Barangay issuance<br><small>Centralized municipal records</small></span></div></section>
+  <section class="auth-form-side"><div class="auth-card"><span class="eyebrow">Welcome back</span><h2>Sign in to your account</h2><p>Enter your email and password to continue.</p><form method="post" novalidate>{{ form.hidden_tag() }}{{ field(form.email, autocomplete='username', placeholder='you@example.com') }}<div class="password-field">{{ field(form.password, autocomplete='current-password', placeholder='Enter your password') }}<button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password" aria-pressed="false">{{ icon('eye', 'ui-icon', 18) }}</button></div>{{ checkbox(form.remember) }}{{ form.submit(class_='button full large') }}</form><div class="auth-links"><span>New to ePACedula?</span><a href="{{ url_for('auth.register') }}">Create an account {{ icon('arrow-right', 'inline-icon', 15) }}</a></div><a class="auth-verify" href="{{ url_for('verifier.index') }}">{{ icon('badge-check', 'ui-icon', 18) }} Just need to verify a certificate?</a></div><span class="auth-caption">{{ icon('lock-keyhole', 'inline-icon', 14) }} Access for citizens, issuing officers, administrators, and verifiers.</span></section>
+</div>
+{% endblock %}

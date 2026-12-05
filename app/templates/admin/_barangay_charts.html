@@ -1,0 +1,49 @@
+{% from 'components/icons.html' import icon %}
+{% from 'components/forms.html' import empty_state %}
+<section class="barangay-analytics" id="barangay-analytics" aria-label="Barangay application and issuance charts">
+  <div class="analytics-heading">
+    <div><span class="eyebrow">Municipal service activity</span><h2>Barangay analytics</h2><p>See where requests are submitted and how issuance progresses.</p></div>
+    <form class="analytics-filters" method="get" data-live-controls action="{{ url_for('admin.dashboard') }}#barangay-analytics">
+      <label for="analytics-year">Period<select id="analytics-year" name="year"><option value="">All time</option>{% for value in years %}<option value="{{ value }}" {{ 'selected' if year == value }}>{{ value }}</option>{% endfor %}</select></label>
+      <label for="analytics-barangay">Inspect barangay<select id="analytics-barangay" name="barangay"><option value="">All issuing offices</option>{% for name in barangays %}<option value="{{ name }}" {{ 'selected' if barangay == name }}>{{ name }}</option>{% endfor %}<option value="{{ municipal_group }}" {{ 'selected' if barangay == municipal_group }}>Municipal treasury</option></select></label>
+      <label for="analytics-month">Month<select id="analytics-month" name="month"><option value="">All months</option>{% for value in range(1,13) %}<option value="{{ value }}" {{ 'selected' if month == value }}>{{ ['January','February','March','April','May','June','July','August','September','October','November','December'][value-1] }}</option>{% endfor %}</select></label>
+      <label for="analytics-sort">Chart order<select id="analytics-sort" name="chart_sort"><option value="alphabetical" {{ 'selected' if chart_sort == 'alphabetical' }}>Barangay A–Z</option><option value="applications" {{ 'selected' if chart_sort == 'applications' }}>Most requests</option><option value="issued" {{ 'selected' if chart_sort == 'issued' }}>Most issued</option></select></label>
+      {% if year or barangay %}<a class="analytics-reset" data-live-navigation href="{{ url_for('admin.dashboard') }}#barangay-analytics">Reset</a>{% endif %}
+    </form>
+  </div>
+  <div class="barangay-chart-grid">
+    <section class="content-panel barangay-bar-panel">
+      <div class="panel-heading"><div><h2>Requests & issuance by barangay</h2><p>{{ year or 'All time' }} · Grouped by the issuing office's barangay</p></div><span class="panel-icon">{{ icon('chart', 'ui-icon', 22) }}</span></div>
+      <div class="chart-legend"><span><i class="legend-requests"></i>Submitted applications</span><span><i class="legend-issued"></i>Issued eCedulas</span></div>
+      <div class="barangay-chart-scale"><span>Barangay</span><div><span>0</span><span>{{ analytics.maximum }}</span></div><span>Requests / issued</span></div>
+      <div class="barangay-bars">
+        {% for row in analytics.rows %}
+        <a data-live-navigation class="barangay-bar-row {{ 'selected' if barangay == row.key }}" href="{{ url_for('admin.dashboard', year=year or '', month=month or '', chart_sort=chart_sort, barangay=row.key) }}#barangay-analytics" aria-label="{{ row.name }}: {{ row.applications }} submitted applications, {{ row.issued }} issued certificates. Inspect this office.">
+          <span class="barangay-bar-label">{{ row.name }}</span>
+          <span class="barangay-bar-tracks" aria-hidden="true"><span><i class="request-bar" style="width:{{ row.application_width }}%"></i></span><span><i class="issued-bar" style="width:{{ row.issued_width }}%"></i></span></span>
+          <span class="barangay-bar-counts"><strong>{{ row.applications }}</strong><span>/</span><strong>{{ row.issued }}</strong></span>
+        </a>
+        {% endfor %}
+      </div>
+      <p class="chart-caption">Select a row to inspect its activity. Requests count submitted applications; issuance counts certificates by issue date. Drafts are excluded.</p>
+    </section>
+    <div class="barangay-side-charts">
+      <section class="content-panel barangay-status-panel">
+        <div class="panel-heading"><div><span class="eyebrow">{{ analytics.scope }} · {{ year or 'All time' }}</span><h2>Application status</h2></div></div>
+        {% if analytics.applications %}
+        <div class="status-donut-layout">
+          <svg class="status-donut" viewBox="0 0 180 180" role="img" aria-label="Status of {{ analytics.applications }} submitted applications"><title>{% for group in analytics.status_groups %}{{ group.label }}: {{ group.count }}. {% endfor %}</title><circle class="donut-track" cx="90" cy="90" r="65"/>{% for group in analytics.status_groups if group.count %}<circle class="donut-segment donut-{{ group.key }}" cx="90" cy="90" r="65" stroke-dasharray="{{ group.length }} {{ group.gap }}" stroke-dashoffset="{{ group.offset }}" transform="rotate(-90 90 90)"/>{% endfor %}<text class="donut-total" x="90" y="89" text-anchor="middle">{{ analytics.applications }}</text><text class="donut-label" x="90" y="109" text-anchor="middle">applications</text></svg>
+          <div class="donut-legend">{% for group in analytics.status_groups %}<div><span><i class="legend-{{ group.key }}"></i>{{ group.label }}</span><strong>{{ group.count }}</strong></div>{% endfor %}</div>
+        </div>
+        <div class="chart-summary"><span><strong>{{ analytics.applicants }}</strong> applicant{{ '' if analytics.applicants == 1 else 's' }}</span><span><strong>{{ analytics.issued }}</strong> certificate{{ '' if analytics.issued == 1 else 's' }} issued</span></div>
+        {% else %}{{ empty_state('No submitted applications', 'No requests have been submitted for this office and period.') }}{% endif %}
+      </section>
+      <section class="content-panel barangay-trend-panel">
+        <div class="panel-heading"><div><span class="eyebrow">{{ analytics.scope }} · {{ analytics.trend.year }}</span><h2>Monthly issuance</h2></div><span class="analytics-total"><small>Issued</small><strong>{{ analytics.trend.total }}</strong></span></div>
+        {% if analytics.trend.total %}
+        <div class="barangay-month-chart"><svg class="line-chart" viewBox="0 0 480 164" role="img" aria-label="Monthly issuance in {{ analytics.trend.year }}"><title>{% for point in analytics.trend.series %}{{ point.label }}: {{ point.value }} issued. {% endfor %}</title><g class="chart-grid"><line x1="24" y1="20" x2="456" y2="20"/><line x1="24" y1="80" x2="456" y2="80"/><line x1="24" y1="140" x2="456" y2="140"/></g><polygon class="chart-area" points="{{ analytics.trend.area_points }}"/><polyline class="chart-line" points="{{ analytics.trend.points }}"/>{% for point in analytics.trend.series %}<circle class="chart-point" cx="{{ point.x }}" cy="{{ point.y }}" r="3"><title>{{ point.label }}: {{ point.value }}</title></circle>{% endfor %}</svg><div class="chart-labels">{% for point in analytics.trend.series %}<span><b>{{ point.label }}</b><small>{{ point.value }}</small></span>{% endfor %}</div></div>
+        {% else %}{{ empty_state('No certificates issued', 'Monthly activity will appear once an eCedula is issued in this year.') }}{% endif %}
+      </section>
+    </div>
+  </div>
+</section>

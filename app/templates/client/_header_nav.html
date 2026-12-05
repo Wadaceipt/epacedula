@@ -1,0 +1,16 @@
+{% set endpoint = request.endpoint|default('', true) %}
+<nav class="client-header-nav" id="clientHeaderNav" aria-label="Citizen services">
+  {% for label, target, glyph, active in [
+    ('Dashboard', 'client.dashboard', 'layout-dashboard', endpoint == 'client.dashboard'),
+    ('Request eCedula', 'client.new_application', 'plus', endpoint in ['client.new_application', 'client.edit_application']),
+    ('My applications', 'client.applications', 'file-text', request.blueprint == 'client' and 'application' in endpoint and endpoint not in ['client.new_application', 'client.edit_application']),
+    ('My eCedulas', 'client.cedulas', 'badge-check', endpoint == 'client.cedulas'),
+    ('Payments', 'client.payments', 'wallet-cards', endpoint == 'client.payments' or endpoint == 'finance.client_distribution'),
+    ('Verify a serial', 'verifier.index', 'search', request.blueprint == 'verifier'),
+    ('Profile', 'client.profile', 'user-round', endpoint == 'client.profile'),
+    ('Help center', 'client.help_page', 'info', endpoint == 'client.help_page'),
+    ('Messages & support', 'support.index', 'message-circle', request.blueprint == 'support')
+  ] %}
+    <a href="{{ url_for(target) }}" class="{{ 'active' if active }}" {% if active %}aria-current="page"{% endif %}>{{ icon(glyph, 'ui-icon', 17) }}<span>{{ label }}</span></a>
+  {% endfor %}
+</nav>

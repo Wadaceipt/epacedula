@@ -1,0 +1,14 @@
+{% from 'components/live_controls.html' import controls with context %}
+{% extends 'base.html' %}
+{% from 'components/forms.html' import status_badge, empty_state %}
+{% from 'components/icons.html' import icon %}
+{% block title %}My applications{% endblock %}
+{% block content %}
+<div class="client-wrap">
+  <div class="page-heading row"><div><span class="eyebrow">Client portal</span><h1>My applications</h1><p>Review the complete history and current stage of every request.</p></div><a class="button" href="{{ url_for('client.new_application') }}">{{ icon('plus', 'button-icon', 17) }} New request</a></div>
+  <nav class="client-subnav"><a href="{{ url_for('client.dashboard') }}">Overview</a><a class="active" href="{{ url_for('client.applications') }}">My applications</a><a href="{{ url_for('client.cedulas') }}">My eCedulas</a><a href="{{ url_for('client.payments') }}">Payments</a><a href="{{ url_for('client.profile') }}">Profile</a></nav>
+  <section class="content-panel">{{ controls(statuses=['DRAFT','SUBMITTED','UNDER_REVIEW','CORRECTION_REQUIRED','FOR_PAYMENT','PAYMENT_SUBMITTED','APPROVED','ISSUED','REJECTED','CANCELLED','REVOKED'], sorts=[('newest','Newest first'),('oldest','Oldest first'),('reference','Reference A–Z'),('amount_desc','Amount: high to low'),('amount_asc','Amount: low to high')], placeholder='Reference, purpose or occupation') }}
+    {% if applications %}<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Purpose</th><th>Office</th><th>Assessment</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>{% for a in applications %}<tr><td data-label="Reference"><strong>{{ a.reference_number }}</strong></td><td data-label="Purpose">{{ a.purpose }}</td><td data-label="Office">{{ a.office.barangay or a.office.name }}</td><td data-label="Assessment">₱{{ '%.2f'|format(a.assessed_amount) }}</td><td data-label="Status">{{ status_badge(a.status) }}</td><td data-label="Updated">{{ a.updated_at.strftime('%b %d, %Y') }}</td><td><a class="text-link" href="{{ url_for('client.application_detail', application_id=a.id) }}">Open {{ icon('arrow-right', 'inline-icon', 15) }}</a></td></tr>{% endfor %}</tbody></table></div>{% else %}{{ empty_state('No applications', 'Create your first request to begin your application.', url_for('client.new_application'), 'Request eCedula') }}{% endif %}
+  </section>
+</div>
+{% endblock %}

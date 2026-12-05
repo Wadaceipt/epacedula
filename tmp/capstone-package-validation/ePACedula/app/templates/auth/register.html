@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from 'components/forms.html' import field, checkbox %}
+{% from 'components/address.html' import address_fields %}
+{% from 'components/icons.html' import icon %}
+{% block title %}Create your account{% endblock %}
+{% block content %}
+<div class="registration-page">
+  <aside class="registration-intro"><a class="back-link" href="{{ url_for('auth.login') }}">{{ icon('arrow-left', 'inline-icon', 15) }} Back to sign in</a><span class="eyebrow">Citizen registration</span><h1>Let's get<br>you started.</h1><p>Create an account to request your Community Tax Certificate in Aborlan.</p><ol class="registration-steps"><li><span>1</span><div><strong>Your account</strong><small>Name, email, and password</small></div></li><li><span>2</span><div><strong>Personal details</strong><small>Information for your certificate</small></div></li><li><span>3</span><div><strong>Your address</strong><small>Barangay, purok, and street</small></div></li></ol><div class="registration-note">{{ icon('map-pin') }}<p>Your barangay determines the local issuing office available for your application.</p></div></aside>
+  <form method="post" class="panel form-panel registration-form" novalidate>{{ form.hidden_tag() }}
+    <div class="form-section-heading"><span>01</span><div><h2>Account information</h2><p>Use an email address you can access.</p></div></div>
+    <div class="form-grid">{{ field(form.first_name, autocomplete='given-name') }}{{ field(form.last_name, autocomplete='family-name') }}{{ field(form.email, autocomplete='email') }}<div></div>{{ field(form.password, autocomplete='new-password', hint='12 or more characters, with uppercase, lowercase, and a number.') }}{{ field(form.confirm_password, autocomplete='new-password') }}</div>
+    <hr><div class="form-section-heading"><span>02</span><div><h2>Personal details</h2><p>Enter your details as they appear on your ID.</p></div></div>
+    <div class="form-grid thirds">{{ field(form.birth_date) }}{{ field(form.sex) }}{{ field(form.civil_status) }}{{ field(form.occupation) }}{{ field(form.mobile_number, autocomplete='tel', placeholder='09XX XXX XXXX') }}</div>
+    <hr><div class="form-section-heading"><span>03</span><div><h2>Address in Aborlan</h2><p>Select your barangay to see its listed puroks and streets.</p></div></div>
+    {{ address_fields(form) }}{{ checkbox(form.accept_terms) }}<div class="form-actions">{{ form.submit(class_='button large') }}<a class="button ghost" href="{{ url_for('auth.login') }}">I already have an account</a></div>
+  </form>
+</div>
+{% endblock %}

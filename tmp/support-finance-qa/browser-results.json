@@ -1,0 +1,25 @@
+{
+  "results": [
+    "Client sends persistent support message as text",
+    "Admin sees online client separately from account status",
+    "Per-user Chat opens the correct saved conversation",
+    "Admin reply arrives in a separate client session",
+    "Read acknowledgment updates the sender",
+    "Conversation survives page navigation",
+    "Barangay collection displays 50/50 treasury shares",
+    "Partial remittance has an outstanding balance",
+    "Client can see the actual acknowledgment reference",
+    "Client sees the remaining municipal balance",
+    "Admin sees monthly leaders and all twelve months",
+    "Mobile payments do not overflow horizontally",
+    "Mobile chat fits within the screen",
+    "Mobile distribution cards fit",
+    "Signing out marks the client offline",
+    "Admin mobile inbox fits",
+    "Mobile admin ranking fits",
+    "No JavaScript runtime errors"
+  ],
+  "errors": [],
+  "residentId": "3",
+  "paymentId": 2
+}

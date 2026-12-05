@@ -1,0 +1,325 @@
+{
+  "status": "passed",
+  "png_count": 45,
+  "gallery_image_links": 45,
+  "zip_entries": 48,
+  "zip": "C:\\Users\\Darrell Caba\u00f1al\\OneDrive\\Desktop\\Aziz 2027\\Programming\\Attendance Systems\\ePACedula\\deliverables\\ePACedula_Prototype_Screens_20261009.zip",
+  "zip_bytes": 59066788,
+  "images": [
+    {
+      "file": "01_Public/01_Landing.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1618300,
+      "sha256": "264e90c71dc5ed135434656515903bfb6c0b5dfb2f39d40e7a82875c38afc5f7"
+    },
+    {
+      "file": "01_Public/02_Login.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1828793,
+      "sha256": "de86bda2fdf828477252998e7302bdc46c465d7c27e4c52ab8f3ab12449e4b6e"
+    },
+    {
+      "file": "01_Public/03_Registration.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1697455,
+      "sha256": "18b7f1f186f6e7591e5104b0b3a558b93dca925e26b9b2da69ac26f1320e73e7"
+    },
+    {
+      "file": "01_Public/04_Public_Verification.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1234176,
+      "sha256": "398ab06352badf9cc86b56697bc0e976f4ebf575b17bae524f7c605024e679c9"
+    },
+    {
+      "file": "02_Resident/01_Dashboard.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1450421,
+      "sha256": "0bf36fda4c6c685c2fa02bc8ab3b655faeafb2824a70ee3f5fb7c1122be0d073"
+    },
+    {
+      "file": "02_Resident/02_Request_eCedula.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1425586,
+      "sha256": "7ba080cc80830181fe417b6833c71aec5ac48906b772e45867321bad0f09cd2c"
+    },
+    {
+      "file": "02_Resident/03_My_Applications.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1331384,
+      "sha256": "1af24b16fed62f40f10c05996e1215f9dada51b726b7bea0ef0711697c958fa2"
+    },
+    {
+      "file": "02_Resident/04_Application_Detail.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1427771,
+      "sha256": "efb6e956529cb090255c02ea415684a92f0030eac2bb8d38ec05d62c4d6e3fe5"
+    },
+    {
+      "file": "02_Resident/05_My_eCedulas.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1414481,
+      "sha256": "e2626528347e8be0c71895e16cf3a19db573277f52983c71de6e2fecc51e3dec"
+    },
+    {
+      "file": "02_Resident/06_Payments.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1457638,
+      "sha256": "4c9a5de6c9541b26d625b1531365771a73b81f9a94ee74c2226c9e8f40965803"
+    },
+    {
+      "file": "02_Resident/07_Profile.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1407438,
+      "sha256": "dcf6b4862d3d5ddddf4439d129a0561372bb8960bebbba0dc79e5cf3971dbc07"
+    },
+    {
+      "file": "02_Resident/08_Help_Center.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1517867,
+      "sha256": "8f9551354ee82ce26883f0f54b0077456e7b7eb2102e706bd699bd591a7ea995"
+    },
+    {
+      "file": "02_Resident/09_Verify_Serial.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1303309,
+      "sha256": "7afbd7a1941da206e8fa0680a16ea1bb6f3d99f80c0493e66bd9611c54b8cbc8"
+    },
+    {
+      "file": "03_Barangay_Staff/01_Dashboard.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1474119,
+      "sha256": "dd432c3e8d5a068eab55107332919c3f6d38b1278a45ca061a1133c63d1b27dc"
+    },
+    {
+      "file": "03_Barangay_Staff/02_Applications.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1399892,
+      "sha256": "f3734e0f3303f0c1fad8194ff767b2ee9e49924e14ba68cdee6f75cb5354a0dd"
+    },
+    {
+      "file": "03_Barangay_Staff/03_Review_and_Issuance.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1421464,
+      "sha256": "c5039a44b576b041b5f0e5351155ed79b0cbd11d8815ab447779e80a47f4f757"
+    },
+    {
+      "file": "03_Barangay_Staff/04_Cedula_Records.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1570376,
+      "sha256": "21dde50a6fa40124bfe4dc95626fa0cc2f5cdd838579e9a603c746184160eb52"
+    },
+    {
+      "file": "03_Barangay_Staff/05_Payments.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1604444,
+      "sha256": "006b49e8ec50d5cff5bf06f9f389f67b9aa5d298222168e2f01fd141f6372661"
+    },
+    {
+      "file": "03_Barangay_Staff/06_Reports.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1575014,
+      "sha256": "207de6512b08c730f46d482c2fc395024d1b02817b0f70f360f886fcdee2c660"
+    },
+    {
+      "file": "03_Barangay_Staff/07_Verification_Activity.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1433447,
+      "sha256": "d10f81ac7774eaa5bc9b4b337aa5d3dfdd444a40cf9815ab5e1a25dd10d838b1"
+    },
+    {
+      "file": "03_Barangay_Staff/08_Verify_Serial.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1302692,
+      "sha256": "e012dc754b962132d43c4dbd7506670b5d8fa921e608e6b7a19c75b1d73b42f2"
+    },
+    {
+      "file": "04_Municipal_Treasury/01_Dashboard.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1529601,
+      "sha256": "bcc274929f7a39cb6381a1afa0297f7dbf9a82e201dbba264165af0bb1cf1e88"
+    },
+    {
+      "file": "04_Municipal_Treasury/02_Applications.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1422271,
+      "sha256": "0329b0de2c335d94e8a4dddeaaa53aaafe9d8b8fbb15cfe566effaa1a774cf5d"
+    },
+    {
+      "file": "04_Municipal_Treasury/03_Review_and_Issuance.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1501796,
+      "sha256": "87a5216d1c33dce0e2eb44141d1b57b82ae6e0bc0dc22d6fdac92c01ae7ab874"
+    },
+    {
+      "file": "04_Municipal_Treasury/04_Cedula_Records.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1541884,
+      "sha256": "c8c6c5543dd0d4dd4176188c4878d088e2a9867866e6f1244dda46e767670208"
+    },
+    {
+      "file": "04_Municipal_Treasury/05_Payments.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1714858,
+      "sha256": "78b30884df3b86f4f24d63c991482ace6ca6172bc0ec108d544e6383ffbcd4bf"
+    },
+    {
+      "file": "04_Municipal_Treasury/06_Reports.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1590746,
+      "sha256": "d5c95bfbe39c60fbfbcce9b0c51d33a88b2171178b4247829035ca2787ce7c90"
+    },
+    {
+      "file": "04_Municipal_Treasury/07_Verification_Activity.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1488037,
+      "sha256": "d7ef9a7ec2facd94f9a2c71909ae765f10f0e547a288d303c89cc05edbf0c471"
+    },
+    {
+      "file": "04_Municipal_Treasury/08_Verify_Serial.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1313951,
+      "sha256": "9bad36558bac2c1d7c939d679f214d32fabf33e6aaea75959fcc74b74ae09f65"
+    },
+    {
+      "file": "05_Administrator/01_Admin_Overview.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1659009,
+      "sha256": "9db68f10e0e00c1f6fc129e8c8dab12582b89b4929aecc4064c57719c7c5da57"
+    },
+    {
+      "file": "05_Administrator/02_Operations_Dashboard.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1621590,
+      "sha256": "8c3a84dba6099b5d7c6cbb1ae961695bc7dbd56a742e8a657df688e8bc5b74cc"
+    },
+    {
+      "file": "05_Administrator/03_Applications.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1601494,
+      "sha256": "1168ee6cab8ea044b3bb012ff0b4c63b417f463d6ad7f94a8f346dd78b688b7e"
+    },
+    {
+      "file": "05_Administrator/04_Review_and_Issuance.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1706578,
+      "sha256": "6edbf8b727e74e1a99a59f4b8b2c7893b856c891af8c676508a114bd38976976"
+    },
+    {
+      "file": "05_Administrator/05_Cedula_Records.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1633104,
+      "sha256": "c9ebae7112da018a20a454072b869c020bec871400175a27a6c12118012b8bc4"
+    },
+    {
+      "file": "05_Administrator/06_Payments.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1641398,
+      "sha256": "3a2b66b588987e8c4a38474d2d947de96c6a2aa185a7b473ebf0a08b428a775b"
+    },
+    {
+      "file": "05_Administrator/07_Reports.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1566394,
+      "sha256": "9954213ca249794fddb20a0ae46f8282a57fc134c47374bc5ba1ea6906e20f64"
+    },
+    {
+      "file": "05_Administrator/08_Verification_Activity.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1458693,
+      "sha256": "e5edaa8dc45e91935c10a0e26cf515dfe3d1aa17d7860db04c75d05c10786481"
+    },
+    {
+      "file": "05_Administrator/09_Users_and_Roles.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1523381,
+      "sha256": "b1ae95c1672f1cd316088c511ac860c4e411951ff8d4d2dd5006418af90d0607"
+    },
+    {
+      "file": "05_Administrator/10_Issuing_Offices.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1416521,
+      "sha256": "6055f79d586ab23294871a05fb5aab40b90d24390ee332699a52f11b98d4d592"
+    },
+    {
+      "file": "05_Administrator/11_Address_Directory.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1555628,
+      "sha256": "a559ec8dc2f95f35da682d7c4060771645f75a33cac5a7b910b09a3f8cce0502"
+    },
+    {
+      "file": "05_Administrator/12_Audit_Logs.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1417825,
+      "sha256": "24d287a3e9bb0ef58835ac3f55a6cfa23ac62f0346dadce634e14a09e799f746"
+    },
+    {
+      "file": "05_Administrator/13_Settings.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1470669,
+      "sha256": "20bedddc485b1233c3f494c3ed9d93aca1d7614e148272e1c0da9e1831719ffa"
+    },
+    {
+      "file": "05_Administrator/14_Verify_Serial.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1333026,
+      "sha256": "f36a25c756767ed9eb2b20aff5edaca90743ba6cd09e37866416993d9f718fe5"
+    },
+    {
+      "file": "06_Verifier/01_Verify_Serial.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1447972,
+      "sha256": "cde772f71e7b821a5a663028414487c5da2d6d92760cf657024c3a94ea116a34"
+    },
+    {
+      "file": "06_Verifier/02_Verification_Result.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1503728,
+      "sha256": "2cd25e1b6732156c5ffd4649dd49e624d2d9e1fc2b685dc3417a2f9b51664de8"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+flowchart TD
+    A[Resident signs in] --> B[Submit cedula request]
+    B --> C[Assigned barangay or municipal office reviews]
+    C --> D[Assessment and payment submission]
+    D --> E[Office confirms payment]
+    E --> F[Administrator records actual collecting treasury and documented national cost]
+    F --> G{Collection through barangay treasurer?}
+    G -->|Yes| H[Local proceeds: 50% barangay / 50% municipality]
+    G -->|No - direct municipal collection| I[Local proceeds: 100% municipality]
+    H --> J[Record actual treasury acknowledgments with references]
+    I --> J
+    J --> K[Update received amounts and outstanding balances]
+    K --> L[Resident views own shares and receipt history]
+    J --> M{Acknowledgment needs correction?}
+    M -->|Yes| N[Administrator voids with reason; restore balance and retain history]
+    N --> J
+    E --> O[Existing approval and cedula issuance workflow]
+    B --> P[Admin monthly request counts by issuing barangay]
+    P --> Q[Show highest barangay, ties, and monthly totals]
+    A --> R[Private support conversation with administrators]
+    R --> S[Saved messages, unread and seen indicators]
+    A --> T[Session heartbeat]
+    T --> U[Admin sees Active now or Offline]

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'components/forms.html' import field, checkbox %}
+{% from 'client/_request_steps.html' import request_steps %}
+{% block title %}Request eCedula{% endblock %}
+{% block content %}
+<div class="client-wrap form-page request-page">
+  <div class="page-heading narrow"><span class="eyebrow" data-request-caption>Step {{ 2 if form.errors or editing else 1 }} of 5</span><h1>{{ 'Update request' if editing else 'Request an eCedula' }}</h1><p>Select your issuing office, enter your details, and verify them before reviewing and submitting your request.</p></div>
+  {{ request_steps(2 if form.errors or editing else 1) }}
+  <form method="post" enctype="multipart/form-data" class="panel form-panel" data-request-form data-start-details="{{ 'true' if form.errors or editing else 'false' }}" novalidate>
+    {{ form.hidden_tag() }}
+    {% if form.errors %}<div class="notice danger" role="alert"><strong>Please correct your details.</strong><span>Check the highlighted fields below, then proceed again.</span></div>{% endif %}
+    <section data-office-section aria-labelledby="officeHeading">
+      <div class="panel-heading"><div><span class="eyebrow">Step 1</span><h2 id="officeHeading" tabindex="-1">Select issuing Office</h2></div></div>
+      {{ field(form.office_id, required=true, hint='Choose your barangay issuing office or the municipal treasury. Available offices follow your registered barangay.') }}
+      <div class="form-actions" data-office-actions hidden><button type="button" class="button large" data-office-proceed>Proceed</button><a class="button ghost large" href="{{ url_for('client.application_detail', application_id=application.id) if editing else url_for('client.applications') }}">Cancel</a></div>
+    </section>
+    <section data-details-section aria-labelledby="detailsHeading">
+      <div class="panel-heading"><div><span class="eyebrow">Step 2</span><h2 id="detailsHeading" tabindex="-1">Enter details</h2></div><button type="button" class="button secondary small" data-change-office hidden>Change office</button></div>
+      <p class="selected-office" data-selected-office></p>
+      <div class="notice info"><strong>Assessment</strong><span>Your issuing officer reviews the declared amounts before payment and issuance.</span></div>
+      <div class="form-grid">
+        {{ field(form.purpose, required=true, minlength=3, maxlength=255) }}
+        {{ field(form.occupation, maxlength=120) }}
+        {{ field(form.gross_receipts, min=0, max=999999999, step='0.01', inputmode='decimal') }}
+        {{ field(form.salaries, min=0, max=999999999, step='0.01', inputmode='decimal') }}
+        {{ field(form.income_other, min=0, max=999999999, step='0.01', inputmode='decimal') }}
+      </div>
+      <hr><h2>Supporting document</h2>
+      <div class="form-grid">{{ field(form.document_type) }}{{ field(form.supporting_document, accept='.pdf,.png,.jpg,.jpeg', hint='PDF, PNG, or JPEG; maximum 5 MB. Access is restricted to the client and authorized officers.') }}</div>
+      {{ checkbox(form.applicant_declaration) }}
+      <section class="request-verification" data-verification hidden aria-labelledby="verificationHeading"><h3 id="verificationHeading" tabindex="-1">Verify your details</h3><p>Check the information below. Verify saves your draft and opens Review & submit.</p><dl class="detail-list" data-verification-values></dl></section>
+      <div class="form-actions">
+        <button type="button" class="button large" data-details-proceed hidden>Proceed</button>
+        {{ form.submit(class_='button secondary large', **{'data-request-verify': ''}) }}
+        <a class="button ghost large" href="{{ url_for('client.application_detail', application_id=application.id) if editing else url_for('client.applications') }}">Cancel</a>
+      </div>
+      <p class="hint" data-verify-hint>Verify saves a draft. Send it to the issuing office from Review & submit.</p>
+    </section>
+  </form>
+</div>
+{% endblock %}

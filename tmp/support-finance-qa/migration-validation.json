@@ -1,0 +1,40 @@
+{
+  "before": {
+    "users": {
+      "count": 6,
+      "sha256": "1b32059af118f1940dc01184cab12f4742130145dd0e8238de5ec69d298f42fe"
+    },
+    "cedula_applications": {
+      "count": 3,
+      "sha256": "f023e33a2e1b21529773906194552829bff365fc4ee680969271d1e249ab1fa3"
+    },
+    "payments": {
+      "count": 3,
+      "sha256": "e5f9e438b700cbfceb1868366dc280c48995e683c0f01a8364b5e567f473273b"
+    },
+    "cedula_records": {
+      "count": 3,
+      "sha256": "5522b34e9fc6d1a55e4a25116e8e7684496d1806e318aeb2a39668bf91043c72"
+    }
+  },
+  "after": {
+    "users": {
+      "count": 6,
+      "sha256": "1b32059af118f1940dc01184cab12f4742130145dd0e8238de5ec69d298f42fe"
+    },
+    "cedula_applications": {
+      "count": 3,
+      "sha256": "f023e33a2e1b21529773906194552829bff365fc4ee680969271d1e249ab1fa3"
+    },
+    "payments": {
+      "count": 3,
+      "sha256": "e5f9e438b700cbfceb1868366dc280c48995e683c0f01a8364b5e567f473273b"
+    },
+    "cedula_records": {
+      "count": 3,
+      "sha256": "5522b34e9fc6d1a55e4a25116e8e7684496d1806e318aeb2a39668bf91043c72"
+    }
+  },
+  "backup": "C:\\Users\\Darrell Caba\u00f1al\\OneDrive\\Desktop\\Aziz 2027\\Programming\\Attendance Systems\\ePACedula\\instance\\backups\\before-support-finance-20261017-210212.sqlite3",
+  "revision": "f3a61017"
+}

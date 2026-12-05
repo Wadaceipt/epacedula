@@ -1,0 +1,12 @@
+# Concept note fill plan
+
+- Reference: `C:\Users\Darrell Cabañal\Downloads\TeamName_Concept-Note_PSCXI_Template.docx`
+- Reference SHA-256: `e06e5eaacd27a13dfba973f6b198b5a1f6a9cb4a3215491f95d3912a41cf4879`
+- Reference rendering: 2 pages; A4 portrait; 1.00 in margins; 1 section.
+- Visual system: government/PSC header logo anchored in header; centered cover labels; Garamond/PDF fallback body; manually numbered bold section headings; justified body prompts; page-number field in footer.
+- Structure: no tables or content controls; body paragraphs plus four blank tail paragraphs; one anchored header image; 12 source-text slots to fill (team name, startup name, and ten requested section responses). Preserve all headings, numbering, logo, footer, styles, section settings, and unrelated package parts.
+- Source-backed content: ePACedula README, Aborlan directory/validation notes, and the existing PSC XI pitch draft; PSA PSGC for population and barangay count; UN SDG Goal 16 for Target 16.6.
+- Claims guardrails: use 39,972 as 2024 population/service reach, not annual Cedula demand; keep 19 barangays as jurisdiction count; label the ₱300,000 amount and allocations as a proposed planning estimate; report 30 tests as software validation, not market traction; state that pilot authorization, paid deployment, revenue, and measured time savings are not established. No names or external team facts will be invented.
+- Slot map (paragraph indices in `word/document.xml`): 2 team; 3 startup; 8 summary; 11 problem; 14 solution/SDG; 17 objectives; 20 beneficiaries; 23 value proposition; 26 business model; 29 market analysis; 32 operations; 35 financial requirement. Text-bearing body paragraphs are direct children; avoid text in the header and footer.
+- Edit method: preserve-only OOXML text replacement in the corresponding existing runs. Only `word/document.xml` may change; verify every other uncompressed package part matches the source byte-for-byte and verify the source template hash remains unchanged.
+- Fidelity gates: render both reference and completed DOCX to PDF with Microsoft Word (LibreOffice is not installed), rasterize every page via Poppler, inspect all pages for overflow/cropping/overlap and page-number continuity, compare package parts, confirm all headings remain and all ten instructional prompts are gone, and run applicable section/content-control/image/accessibility audits.

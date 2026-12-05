@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "width": 8.268055555555556,
+      "height": 11.693055555555556,
+      "top": 1.0,
+      "bottom": 1.0,
+      "left": 1.0,
+      "right": 1.0
+    }
+  ],
+  "styles": {
+    "Normal": {
+      "font": null,
+      "size": null
+    },
+    "Heading 1": {
+      "font": null,
+      "size": 20.0
+    },
+    "Heading 2": {
+      "font": null,
+      "size": 16.0
+    },
+    "Title": {
+      "font": null,
+      "size": 28.0
+    }
+  },
+  "tables": 3,
+  "sha256": "7f079697b1938b6cb96a964d84a5f9f2df1e092c4dcd2a27d50e5be79835dcd8"
+}

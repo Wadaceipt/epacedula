@@ -1,0 +1,12 @@
+{% macro controls(statuses=none, offices=none, barangays=none, roles=none, kinds=none, sorts=none, search_name='q', placeholder='Search records…') %}
+<form method="get" class="filter-bar live-controls" data-live-controls autocomplete="off">
+  <label class="search-control"><span>Search</span><span class="search-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" name="{{ search_name }}" value="{{ request.args.get(search_name, '') }}" placeholder="{{ placeholder }}" aria-label="Search records"></span></label>
+  {% if statuses %}<label><span>Status</span><select name="status"><option value="">All statuses</option>{% for value in statuses %}<option value="{{ value }}" {{ 'selected' if request.args.get('status') == value }}>{{ value|replace('_',' ')|title }}</option>{% endfor %}</select></label>{% endif %}
+  {% if barangays %}<label><span>Barangay</span><select name="barangay"><option value="">All barangays</option>{% for value in barangays %}<option {{ 'selected' if request.args.get('barangay') == value }}>{{ value }}</option>{% endfor %}</select></label>{% endif %}
+  {% if offices %}<label><span>Issuing office</span><select name="office_id"><option value="">All authorized offices</option>{% for office in offices %}<option value="{{ office.id }}" {{ 'selected' if request.args.get('office_id', '') == office.id|string }}>{{ office.name }}</option>{% endfor %}</select></label>{% endif %}
+  {% if roles %}<label><span>Role</span><select name="role"><option value="">All roles</option>{% for role in roles %}<option value="{{ role.code }}" {{ 'selected' if request.args.get('role') == role.code }}>{{ role.name }}</option>{% endfor %}</select></label>{% endif %}
+  {% if kinds %}<label><span>Location type</span><select name="kind"><option value="">All types</option>{% for kind in kinds %}<option value="{{ kind }}" {{ 'selected' if request.args.get('kind') == kind }}>{{ kind|title }}</option>{% endfor %}</select></label>{% endif %}
+  <label><span>Sort by</span><select name="sort">{% for value, label in sorts or [('newest','Newest first'),('oldest','Oldest first'),('name_asc','Name A–Z'),('name_desc','Name Z–A')] %}<option value="{{ value }}" {{ 'selected' if request.args.get('sort','newest') == value }}>{{ label }}</option>{% endfor %}</select></label>
+  <a class="text-link live-clear" href="{{ url_for(request.endpoint) }}" data-live-navigation>Clear</a>
+</form>
+{% endmacro %}

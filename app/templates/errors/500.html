@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}System error{% endblock %}{% block content %}<div class="error-page"><strong>500</strong><h1>Something went wrong</h1><p>The operation was stopped safely. Please try again or contact your administrator.</p><a class="button" href="{{ url_for('auth.landing') }}">Return home</a></div>{% endblock %}

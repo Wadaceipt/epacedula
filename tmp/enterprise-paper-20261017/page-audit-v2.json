@@ -1,0 +1,228 @@
+[
+  {
+    "document": "proposal",
+    "pages": [
+      {
+        "page": 1,
+        "words": 35,
+        "bottom": 442.3,
+        "outside_body": []
+      },
+      {
+        "page": 2,
+        "words": 364,
+        "bottom": 765.6,
+        "outside_body": []
+      },
+      {
+        "page": 3,
+        "words": 357,
+        "bottom": 769.6,
+        "outside_body": []
+      },
+      {
+        "page": 4,
+        "words": 369,
+        "bottom": 765.6,
+        "outside_body": []
+      },
+      {
+        "page": 5,
+        "words": 290,
+        "bottom": 605.9,
+        "outside_body": []
+      },
+      {
+        "page": 6,
+        "words": 144,
+        "bottom": 739.0,
+        "outside_body": []
+      },
+      {
+        "page": 7,
+        "words": 199,
+        "bottom": 768.0,
+        "outside_body": []
+      },
+      {
+        "page": 8,
+        "words": 343,
+        "bottom": 757.6,
+        "outside_body": []
+      },
+      {
+        "page": 9,
+        "words": 251,
+        "bottom": 697.6,
+        "outside_body": []
+      },
+      {
+        "page": 10,
+        "words": 273,
+        "bottom": 764.9,
+        "outside_body": []
+      },
+      {
+        "page": 11,
+        "words": 350,
+        "bottom": 752.6,
+        "outside_body": []
+      },
+      {
+        "page": 12,
+        "words": 242,
+        "bottom": 744.8,
+        "outside_body": []
+      },
+      {
+        "page": 13,
+        "words": 252,
+        "bottom": 757.3,
+        "outside_body": []
+      },
+      {
+        "page": 14,
+        "words": 262,
+        "bottom": 727.8,
+        "outside_body": []
+      },
+      {
+        "page": 15,
+        "words": 189,
+        "bottom": 564.0,
+        "outside_body": []
+      }
+    ]
+  },
+  {
+    "document": "integration",
+    "pages": [
+      {
+        "page": 1,
+        "words": 40,
+        "bottom": 442.3,
+        "outside_body": []
+      },
+      {
+        "page": 2,
+        "words": 350,
+        "bottom": 736.7,
+        "outside_body": []
+      },
+      {
+        "page": 3,
+        "words": 375,
+        "bottom": 744.6,
+        "outside_body": []
+      },
+      {
+        "page": 4,
+        "words": 253,
+        "bottom": 702.6,
+        "outside_body": []
+      },
+      {
+        "page": 5,
+        "words": 363,
+        "bottom": 761.5,
+        "outside_body": []
+      },
+      {
+        "page": 6,
+        "words": 309,
+        "bottom": 765.4,
+        "outside_body": []
+      },
+      {
+        "page": 7,
+        "words": 265,
+        "bottom": 706.3,
+        "outside_body": []
+      },
+      {
+        "page": 8,
+        "words": 191,
+        "bottom": 747.5,
+        "outside_body": []
+      },
+      {
+        "page": 9,
+        "words": 268,
+        "bottom": 626.9,
+        "outside_body": []
+      },
+      {
+        "page": 10,
+        "words": 142,
+        "bottom": 721.9,
+        "outside_body": []
+      },
+      {
+        "page": 11,
+        "words": 211,
+        "bottom": 753.6,
+        "outside_body": []
+      },
+      {
+        "page": 12,
+        "words": 208,
+        "bottom": 760.1,
+        "outside_body": []
+      },
+      {
+        "page": 13,
+        "words": 111,
+        "bottom": 570.2,
+        "outside_body": []
+      },
+      {
+        "page": 14,
+        "words": 18,
+        "bottom": 278.4,
+        "outside_body": []
+      },
+      {
+        "page": 15,
+        "words": 44,
+        "bottom": 725.3,
+        "outside_body": []
+      },
+      {
+        "page": 16,
+        "words": 76,
+        "bottom": 704.4,
+        "outside_body": []
+      },
+      {
+        "page": 17,
+        "words": 149,
+        "bottom": 742.4,
+        "outside_body": []
+      },
+      {
+        "page": 18,
+        "words": 201,
+        "bottom": 751.1,
+        "outside_body": []
+      },
+      {
+        "page": 19,
+        "words": 336,
+        "bottom": 739.7,
+        "outside_body": []
+      },
+      {
+        "page": 20,
+        "words": 253,
+        "bottom": 710.9,
+        "outside_body": []
+      },
+      {
+        "page": 21,
+        "words": 231,
+        "bottom": 715.8,
+        "outside_body": []
+      }
+    ]
+  }
+]

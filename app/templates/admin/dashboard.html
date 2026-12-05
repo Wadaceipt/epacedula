@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from 'components/icons.html' import icon %}
+{% block title %}System administration{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <div class="page-heading row"><div><span class="eyebrow">Municipal administration</span><h1>Municipal overview</h1><p>Manage accounts, oversee barangay issuance, and review municipal activity.</p></div><span class="date-chip">{{ icon('shield-check', 'inline-icon', 15) }} Security controls active</span></div>
+  <section class="kpi-grid">
+    <article><span class="kpi-icon blue">{{ icon('file-text') }}</span><div><small>Applications</small><strong>{{ analytics.applications }}</strong><em>Submitted requests · {{ analytics.scope }}</em></div></article>
+    <article><span class="kpi-icon green">{{ icon('badge-check') }}</span><div><small>Issued</small><strong>{{ analytics.issued }}</strong><em>Certificates in selected period</em></div></article>
+    <article><span class="kpi-icon amber">{{ icon('clock-3') }}</span><div><small>For review</small><strong>{{ analytics.review }}</strong><em>Awaiting office review</em></div></article>
+    <article><span class="kpi-icon blue">{{ icon('activity') }}</span><div><small>Processing</small><strong>{{ analytics.processing }}</strong><em>Payment or issuance pending</em></div></article>
+  </section>
+  {% include 'admin/_barangay_charts.html' %}
+  {% include 'admin/_monthly_ranking.html' %}
+  <section class="content-panel office-summary"><div class="panel-heading"><div><span class="eyebrow">All-time office totals</span><h2>Barangay issuance overview</h2></div><a href="{{ url_for('admin.offices') }}">Manage offices {{ icon('arrow-right', 'inline-icon', 16) }}</a></div><div class="table-wrap"><table><thead><tr><th>Issuing office</th><th>Applications</th><th>Issued</th><th>Active staff</th><th>Status</th><th></th></tr></thead><tbody>{% for row in office_totals %}<tr><td><strong>{{ row.office.barangay or 'Municipal treasury' }}</strong><small>{{ row.office.name }}</small></td><td>{{ row.applications }}</td><td>{{ row.issued }}</td><td>{{ row.officers }}</td><td>{{ 'Accepting applications' if row.office.is_active else 'Inactive' }}</td><td><a class="text-link" href="{{ url_for('municipal.applications', office_id=row.office.id) }}">View queue {{ icon('arrow-right', 'inline-icon', 14) }}</a></td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="content-panel"><div class="panel-heading"><div><span class="eyebrow">Recent control activity</span><h2>Audit stream</h2></div><a href="{{ url_for('admin.audit_logs') }}">View full log {{ icon('arrow-right', 'inline-icon', 16) }}</a></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Module</th><th>Target</th></tr></thead><tbody>{% for log in recent %}<tr><td>{{ log.created_at.strftime('%b %d, %H:%M') }}</td><td>{{ log.user.full_name if log.user else 'System / public' }}</td><td><strong>{{ log.action|replace('_',' ')|title }}</strong></td><td>{{ log.module|title }}</td><td>{{ log.target_type or '—' }} {{ log.target_id or '' }}</td></tr>{% else %}<tr><td colspan="5" class="table-empty">No audit events yet.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

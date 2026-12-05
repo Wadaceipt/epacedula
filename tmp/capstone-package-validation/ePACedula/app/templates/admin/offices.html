@@ -1,0 +1,13 @@
+{% from 'components/live_controls.html' import controls with context %}
+{% extends 'base.html' %}
+{% from 'components/forms.html' import status_badge, empty_state %}
+{% from 'components/icons.html' import icon %}
+{% block title %}Issuing offices{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <div class="page-heading row"><div><span class="eyebrow">Issuing-office configuration</span><h1>Issuing offices</h1><p>Maintain the offices available to application and issuance workflows.</p></div><a class="button" href="{{ url_for('admin.create_office') }}" data-record-modal>{{ icon('plus', 'button-icon', 17) }} Add office</a></div>
+  <section class="content-panel">{{ controls(statuses=['ACTIVE','INACTIVE'], barangays=barangays, placeholder='Office, code or address') }}
+    {% if offices %}<div class="table-wrap"><table><thead><tr><th>Code / office</th><th>Jurisdiction</th><th>Address</th><th>Contact</th><th>Status</th><th></th></tr></thead><tbody>{% for office in offices %}<tr><td><strong>{{ office.code }}</strong><small>{{ office.name }}</small></td><td>{{ office.barangay or 'All barangays' }}<small>{{ office.municipality }}, {{ office.province }}</small></td><td>{{ office.address }}</td><td>{{ office.contact_email or '—' }}</td><td>{{ status_badge('ACTIVE' if office.is_active else 'INACTIVE') }}</td><td><a class="button tiny secondary" href="{{ url_for('admin.edit_office', office_id=office.id) }}" data-record-modal>{{ icon('settings', 'button-icon', 14) }} Configure</a></td></tr>{% endfor %}</tbody></table></div>{% else %}{{ empty_state('No offices configured', 'Add an issuing office before clients create requests.', url_for('admin.create_office'), 'Add office') }}{% endif %}
+  </section>
+</div>
+{% endblock %}

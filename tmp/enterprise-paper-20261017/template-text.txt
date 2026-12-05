@@ -1,0 +1,451 @@
+000 p: ENTERPRISE SYSTEM PROJECT PROPOSAL
+001 p: Group Capstone Project
+002 p: GENERAL INSTRUCTIONS
+003 p: Each group will develop an  | Enterprise System Project Proposal |  based on the assigned organization, business scenario, and focus area. The proposal should demonstrate how an enterprise system can address an existing organizational problem, improve business processes, integrate data and systems, and support better decision-making.
+004 p: Important Writing Requirement
+005 p: For  | Sections 1–15 | , write your answers primarily in  | narrative/paragraph form | . Do not simply list answers or provide bullet points.
+006 p: Your discussion should be:
+007 p: Clear and logically organized
+008 p: Based on the assigned topic/focus area
+009 p: Connected to the organization's actual or realistic situation
+010 p: Specific rather than overly general
+011 p: Supported by appropriate examples or evidence when necessary
+012 p: Tables, diagrams, flowcharts, screenshots, or figures may be added  | when they help explain the proposed system | , but they should support—not replace—the narrative discussion.
+013 p: Use formal academic  | language, but |  make your explanation understandable and practical.
+015 p: REQUIRED PROPOSAL CONTENT
+016 p: 1. PROJECT TITLE
+017 p: Provide a clear and specific title for your proposed enterprise system.
+018 p: The title should indicate:
+019 p: The type of system
+020 p: The organization or business area involved
+021 p: The major purpose of the system
+022 p: Template
+023 p: Project Title: | Write the complete title of your proposed enterprise system.
+024 p: Example:
+025 p: Integrated Inventory and Sales Management System for XYZ Retail Store
+027 p: 2. INTRODUCTION AND ORGANIZATION BACKGROUND
+028 p: Introduce the organization and explain its current operations.
+029 p: In narrative form, discuss:
+030 p: Name and type of organization
+031 p: Nature of business or service
+032 p: Main products/services
+033 p: Target customers or users
+034 p: Major departments or business functions
+035 p: Current processes related to your proposed system
+036 p: Current use of information technology, if applicable
+037 p: End the section by explaining why there is a need to improve the organization's current operations.
+038 p: Template
+039 p: Introduction and Organization Background
+040 p: [Write 3–5 paragraphs describing the organization, its operations, customers/users, departments, existing processes, and current use of technology. Explain the general situation that led to the development of the proposed enterprise system.]
+042 p: 3. ORGANIZATIONAL PROBLEM
+043 p: Identify and explain the major organizational problem that your proposed system will address.
+044 p: Do not simply state the problem. Explain:
+045 p: What is happening?
+046 p: Why is it happening?
+047 p: Who is affected?
+048 p: How does it affect the organization?
+049 p: What happens if the problem is not addressed?
+050 p: You may discuss problems involving:
+051 p: Manual processes
+052 p: Duplicate work
+053 p: Poor communication
+054 p: Delayed transactions
+055 p: Data inconsistency
+056 p: Lack of integration
+057 p: Poor decision-making
+058 p: Inefficient resource management
+059 p: Security concerns
+060 p: Customer service problems
+061 p: Template
+062 p: Organizational Problem
+063 p: [Explain the main problem experienced by the organization. Describe its causes, affected users/departments, and its effects on daily operations and decision-making.]
+064 p: [Explain why solving this problem is important to the organization.]
+066 p: 4. PROPOSED ENTERPRISE SYSTEM
+067 p: Describe the enterprise system that your group proposes to solve the identified problem.
+068 p: Explain:
+069 p: What the system is
+070 p: Its main purpose
+071 p: Who will use it
+072 p: Major functions/features
+073 p: How it will address the organizational problem
+074 p: How it will improve existing operations
+075 p: The proposed system should be clearly connected to the problem discussed in Section 3.
+076 p: Template
+077 p: Proposed Enterprise System
+078 p: [Introduce and describe the proposed system in narrative form.]
+079 p: [Explain the major features and functions of the system.]
+080 p: [Explain how the system will address the organizational problem and improve the organization's operations.]
+081 p: You may include a  | high-level system diagram |  after the discussion.
+083 p: 5. APPLICATION OF ASSIGNED FOCUS AREAS
+084 p: Explain how your assigned focus area/s will be applied to the proposed enterprise system.
+085 p: Your discussion should not only define the focus area. You must explain  | how it will  | actually be |  used in the proposed system and organization | .
+086 p: Discuss:
+087 p: Meaning and importance of the assigned focus area
+088 p: How it applies to the organization
+089 p: Specific system features/processes where it will be applied
+090 p: Expected contribution to organizational performance
+091 p: Template
+092 p: Application of Assigned Focus Areas
+093 p: [Introduce the assigned focus area.]
+094 p: [Explain how the focus area will be applied to the proposed enterprise system.]
+095 p: [Provide specific examples of processes, features, technologies, decisions, or activities where the focus area will be used.]
+096 p: [Explain how this application will benefit the organization.]
+098 p: 6. BUSINESS PROCESS INTEGRATION
+099 p: Explain how the proposed system will integrate and improve the organization's business processes.
+100 p: Discuss:
+101 p: Current business process
+102 p: Problems with the current process
+103 p: Proposed improved process
+104 p: Departments/users involved
+105 p: How information will flow between processes
+106 p: How the system will reduce duplication, delays, or errors
+107 p: Template
+108 p: Business Process Integration
+109 p: [Describe the current business process and how different departments or users are involved.]
+110 p: [Explain the problems or limitations of the current process.]
+111 p: [Describe the proposed integrated process and explain how the enterprise system will connect the different activities or departments.]
+112 p: [Explain how the integrated process will improve efficiency, coordination, and decision-making.]
+113 p: Suggested Figure: | Current Process → Proposed Integrated Process
+115 p: 7. SYSTEM/DATA INTEGRATION
+116 p: Explain how different systems, applications, databases, or data sources will work together.
+117 p: Discuss:
+118 p: What data will be collected
+119 p: Where data will be stored
+120 p: Which departments need the data
+121 p: How data will move between systems
+122 p: How duplicate or inconsistent data will be avoided
+123 p: How data security and accuracy will be maintained
+124 p: Template
+125 p: System/Data Integration
+126 p: [Describe the major data required by the organization.]
+127 p: [Explain where the data will be stored and which users/departments will access it.]
+128 p: [Explain how the proposed system will integrate different applications, databases, or information sources.]
+129 p: [Discuss how the system will maintain data accuracy, consistency, security, and availability.]
+130 p: You may include a  | System/Data Integration Diagram | .
+132 p: 8. IMPLEMENTATION AND CHANGE MANAGEMENT
+133 p: Explain how the organization will prepare for and manage the implementation of the proposed system.
+134 p: Discuss:
+135 p: User preparation
+136 p: Employee training
+137 p: System testing
+138 p: Communication
+139 p: Resistance to change
+140 p: Management support
+141 p: Transition from the old process to the new system
+142 p: Technical and organizational challenges
+143 p: Template
+144 p: Implementation and Change Management
+145 p: [Explain how the organization will introduce the proposed system to its employees and users.]
+146 p: [Discuss the training and preparation that users will receive.]
+147 p: [Explain possible resistance or challenges and how management will address them.]
+148 p: [Describe how the organization will transition from the existing process to the proposed system.]
+150 p: 9. CRITICAL SUCCESS FACTORS
+151 p: Identify and explain the factors that must be present for the proposed enterprise system to succeed.
+152 p: Possible factors include:
+153 p: Management support
+154 p: User acceptance
+155 p: Adequate training
+156 p: Reliable infrastructure
+157 p: Data quality
+158 p: Security
+159 p: Adequate budget
+160 p: Clear objectives
+161 p: Effective project management
+162 p: Continuous system support
+163 p: Template
+164 p: Critical Success Factors
+165 p: [Identify the most important factors that will determine whether the proposed system succeeds.]
+166 p: [For each factor, explain why it is important and how it will contribute to successful implementation.]
+167 p: Do not merely list the factors. Explain their importance to the project.
+169 p: 10. SYSTEM EVALUATION AND KPIs
+170 p: Explain how the organization will determine whether the proposed system is successful.
+171 p: Identify appropriate  | Key Performance Indicators (KPIs) | .
+172 p: Possible KPIs include:
+173 p: Processing time
+174 p: Number of errors
+175 p: Customer satisfaction
+176 p: Transaction completion rate
+177 p: System availability
+178 p: Employee productivity
+179 p: Cost reduction
+180 p: Response time
+181 p: Data accuracy
+182 p: User adoption rate
+183 p: Template
+184 p: System Evaluation and KPIs
+185 p: [Explain how the proposed system will be evaluated after implementation.]
+186 p: [Discuss the indicators that will be measured to determine whether the system is meeting its objectives.]
+187 p: Suggested KPI Table
+188 tbl: KPI | Current Situation | Target | Measurement Method | [KPI 1] | [Current condition] | [Target] | [How it will be measured] | [KPI 2] | [Current condition] | [Target] | [How it will be measured] | [KPI 3] | [Current condition] | [Target] | [How it will be measured]
+189 p: After the table, provide a narrative explanation of why these KPIs were selected.
+191 p: 11. GOVERNANCE, ETHICS, AND LEGAL CONCERNS
+192 p: Only where applicable
+193 p: Discuss the governance, ethical, privacy, security, and legal concerns relevant to your proposed system.
+194 p: Consider:
+195 p: Data privacy
+196 p: User access control
+197 p: Data security
+198 p: Confidential information
+199 p: Accountability
+200 p: Ethical use of information
+201 p: Data ownership
+202 p: Compliance with applicable laws and policies
+203 p: For Philippine-based organizations, discuss applicable regulations when relevant, such as the  | Data Privacy Act of 2012 (RA 10173) | .
+204 p: Template
+205 p: Governance, Ethics, and Legal Concerns
+206 p: [Explain the ethical, legal, privacy, security, or governance concerns associated with the proposed system.]
+207 p: [Explain how the organization will protect users and organizational data.]
+208 p: [Discuss applicable laws, regulations, institutional policies, or ethical principles.]
+209 p: If this section is not applicable, clearly state why it is not applicable to the proposed system.
+211 p: 12. DIGITAL TRANSFORMATION
+212 p: Only where applicable
+213 p: Explain how the proposed enterprise system can contribute to the organization's digital transformation.
+214 p: Discuss how the system may:
+215 p: Replace manual processes
+216 p: Digitize services
+217 p: Improve customer experience
+218 p: Enable data-driven decision-making
+219 p: Connect departments
+220 p: Automate activities
+221 p: Support remote or online services
+222 p: Introduce new digital capabilities
+223 p: Template
+224 p: Digital Transformation
+225 p: [Explain whether and how the proposed system contributes to the organization's digital transformation.]
+226 p: [Describe the processes that will become digital, automated, integrated, or  | data-driven | .]
+227 p: [Explain the long-term impact of the system on the organization's operations, services, employees, and customers.]
+228 p: If digital transformation is not a significant part of the proposed system, explain why this section is not applicable.
+230 p: 13. EXPECTED BENEFITS
+231 p: Explain the expected benefits of implementing the proposed enterprise system.
+232 p: Discuss benefits for:
+233 p: Organization/management
+234 p: Employees
+235 p: Customers/users
+236 p: Departments
+237 p: Decision-makers
+238 p: Benefits may include:
+239 p: Improved efficiency
+240 p: Reduced errors
+241 p: Faster transactions
+242 p: Better communication
+243 p: Better decision-making
+244 p: Cost savings
+245 p: Improved customer satisfaction
+246 p: Better data management
+247 p: Increased productivity
+248 p: Improved security
+249 p: Template
+250 p: Expected Benefits
+251 p: [Explain the short-term and long-term benefits expected from implementing the proposed system.]
+252 p: [Discuss how the system will benefit the organization, employees, customers/users, and management.]
+253 p: [Connect the expected benefits to the organizational problems identified earlier.]
+255 p: 14. IMPLEMENTATION PLAN
+256 p: Provide a realistic plan for implementing the proposed enterprise system.
+257 p: Discuss the major phases of implementation, such as:
+258 p: Planning
+259 p: Requirements gathering
+260 p: System design
+261 p: Development/configuration
+262 p: Testing
+263 p: User training
+264 p: Deployment
+265 p: Monitoring and evaluation
+266 p: Maintenance/improvement
+267 p: Template
+268 p: Implementation Plan
+269 p: [Explain the proposed implementation approach and the major activities that will be performed in each phase.]
+270 p: Suggested Implementation Table
+271 tbl: Phase | Major Activities | Responsible Person/Team | Expected Output | Planning | [Activities] | [Team] | [Output] | Requirements | [Activities] | [Team] | [Output] | Design | [Activities] | [Team] | [Output] | Development | [Activities] | [Team] | [Output] | Testing | [Activities] | [Team] | [Output] | Training | [Activities] | [Team] | [Output] | Deployment | [Activities] | [Team] | [Output] | Evaluation | [Activities] | [Team] | [Output]
+272 p: After the table, explain the implementation plan in narrative form.
+274 p: 15. CONCLUSION
+275 p: Summarize the entire proposal.
+276 p: Your conclusion should:
+277 p: Restate the main organizational problem
+278 p: Summarize the proposed enterprise system
+279 p: Explain how the system addresses the problem
+280 p: Highlight the importance of integration
+281 p: Summarize the expected benefits
+282 p: Explain why the proposed system is feasible and valuable
+283 p: Do not introduce a completely new idea in the conclusion.
+284 p: Template
+285 p: Conclusion
+286 p: [Summarize the organizational problem and the proposed solution.]
+287 p: [Explain how the proposed enterprise system integrates business processes, people, data, and technology.]
+288 p: [Summarize the expected improvements and benefits.]
+289 p: [End with a statement explaining why the proposed system is important and feasible for the organization.]
+291 p: 16. REFERENCES
+292 p: Provide all sources used in developing the proposal.
+293 p: Use a consistent academic citation format, preferably  | APA 7th Edition | .
+294 p: Sources may include:
+295 p: Books
+296 p: Peer-reviewed journal articles
+297 p: Government websites
+298 p: Official organization websites
+299 p: Industry reports
+300 p: Academic publications
+301 p: Reliable technology documentation
+302 p: Avoid using unreliable websites or sources without identifiable authors or organizations.
+303 p: Template
+304 p: References
+305 p: [Author/Organization]. (Year).  | Title of source | . Publisher/Website. URL
+306 p: Arrange references alphabetically according to APA 7th Edition.
+309 p: PROPOSAL STRUCTURE
+310 p: Your final proposal should follow this order:
+311 p: Project Title
+312 p: Introduction and Organization Background
+313 p: Organizational Problem
+314 p: Proposed Enterprise System
+315 p: Application of Assigned Focus Areas
+316 p: Business Process Integration
+317 p: System/Data Integration
+318 p: Implementation and Change Management
+319 p: Critical Success Factors
+320 p: System Evaluation and KPIs
+321 p: Governance, Ethics, and Legal Concerns |   | (if applicable)
+322 p: Digital Transformation |   | (if applicable)
+323 p: Expected Benefits
+324 p: Implementation Plan
+325 p: Conclusion
+326 p: References
+328 p: 17. PROJECT DOCUMENTATION AND PROOF OF ACTIVITIES
+329 p: Each group is required to provide  | proof or documentation of the activities performed during the development of the enterprise system proposal | .
+330 p: The purpose of this section is to demonstrate that the proposal was developed through an actual group process and that members participated in the different activities involved in planning,  | analyzing | , designing, and preparing the project.
+331 p: GENERAL INSTRUCTION
+332 p: For every major activity performed by the group, provide appropriate  | proof of participation and completion | .
+333 p: Proof may include:
+334 p: Photos while conducting the activity
+335 p: Screenshots of online meetings or discussions
+336 p: Screenshots of group chats related to the project
+337 p: Photos during brainstorming sessions
+338 p: Photos while gathering information
+339 p: Photos during interviews or consultations, when applicable
+340 p: Photos while creating diagrams, flowcharts, or system designs
+341 p: Screenshots while developing system documentation
+342 p: Screenshots of the group's working files
+343 p: Photos or screenshots during testing, when applicable
+344 p: Photos of presentations or consultations with the instructor
+345 p: Other legitimate evidence showing that the activity was  | actually performed
+346 p: IMPORTANT
+347 p: The pictures or screenshots should  | not simply be inserted without explanation | .
+348 p: Each proof must have a  | caption and short narrative explanation |  describing:
+349 p: What activity was performed
+350 p: When or during what stage it was performed
+351 p: What the group accomplished
+352 p: Which members participated
+353 p: How the activity contributed to the project
+355 p: REQUIRED DOCUMENTATION FORMAT
+356 p: For each activity, follow this format:
+357 p: Activity Title:
+358 p: [Name of Activity]
+359 p: Description:
+360 p: [Write a short narrative explaining what the group did during the activity, why the activity was conducted, and what output or decision resulted from it.]
+361 p: Proof of Activity:
+362 p: Figure [Number]. [Descriptive Caption]
+363 p: [Insert photo/screenshot here]
+364 p: Activity Participants:
+365 p: [List the members who participated in the activity.]
+366 p: Output/Result:
+367 p: [Explain what was produced, decided, or accomplished during the activity.]
+369 p: EXAMPLE 1 – GROUP BRAINSTORMING
+370 p: Activity Title:
+371 p: Project Brainstorming and Topic Discussion
+372 p: Description:
+373 p: The group conducted a brainstorming session to identify an organizational problem that could be addressed through an enterprise system. During the discussion, the members shared possible problems, compared different solutions, and selected the problem that was most relevant to the assigned focus area.
+374 p: Proof of Activity:
+375 p: Figure 1. Group members during the brainstorming and project topic discussion.
+376 p: [Insert photo of members discussing the project or working together]
+377 p: Activity Participants:
+378 p: [Member 1], [Member 2], [Member 3], [Member 4]
+379 p: Output/Result:
+380 p: The group identified [organizational problem] as the primary problem to be addressed and agreed to propose [name/type of enterprise system] as the possible solution.
+382 p: EXAMPLE 2 – INFORMATION GATHERING
+383 p: Activity Title:
+384 p: Organization and Problem Analysis
+385 p: Description:
+386 p: The group gathered information about the selected organization and  | analyzed |  its existing business processes. The members identified the activities involved, the people responsible for each process, and the problems encountered during the current operation.
+387 p: Proof of Activity:
+388 p: Figure 2. Group members gathering and  | analyzing |  information about the organization.
+389 p: [Insert photo/screenshot]
+390 p: Output/Result:
+391 p: The activity helped the group identify the major organizational problem and determine which business processes should be improved through the proposed enterprise system.
+393 p: EXAMPLE 3 – SYSTEM DESIGN
+394 p: Activity Title:
+395 p: Enterprise System Planning and Design
+396 p: Description:
+397 p: The group worked together to determine the major components and functions of the proposed enterprise system. The members discussed the system users, processes, data requirements, and integration between different organizational functions.
+398 p: Proof of Activity:
+399 p: Figure 3. Group members working on the proposed system design and process flow.
+400 p: [Insert photo/screenshot of diagram, whiteboard, laptop work, etc.]
+401 p: Output/Result:
+402 p: The group developed an initial system/process design showing how the proposed enterprise system will support and integrate the organization's activities.
+404 p: EXAMPLE 4 – BUSINESS PROCESS MAPPING
+405 p: Activity Title:
+406 p: Business Process Mapping
+407 p: Description:
+408 p: The group mapped the organization's existing business process and compared it with the proposed improved process. The activity was conducted to identify delays, duplicated activities, unnecessary steps, and opportunities for system integration.
+409 p: Proof of Activity:
+410 p: Figure 4. Group members developing the current and proposed business process flow.
+411 p: [Insert photo/screenshot]
+412 p: Output/Result:
+413 p: The group completed the initial business process flow and identified areas where automation and integration can improve organizational efficiency.
+415 p: EXAMPLE 5 – SYSTEM/DATA INTEGRATION PLANNING
+416 p: Activity Title:
+417 p: System and Data Integration Analysis
+418 p: Description:
+419 p: The group  | analyzed |  how information would be collected, stored, processed, and shared among different users or departments. The members discussed the required data and how the proposed system could prevent duplicate, inconsistent, or inaccessible information.
+420 p: Proof of Activity:
+421 p: Figure 5. Group members discussing the system and data integration design.
+422 p: [Insert photo/screenshot]
+423 p: Output/Result:
+424 p: The group developed a proposed data flow/integration structure showing how information will move between the system components and organizational functions.
+426 p: EXAMPLE 6 – CONSULTATION WITH INSTRUCTOR
+427 p: Activity Title:
+428 p: Project Consultation
+429 p: Description:
+430 p: The group presented its initial project idea and proposed enterprise system to the instructor for feedback. The members discussed the identified problem, proposed solution, assigned focus area, and feasibility of the project.
+431 p: Proof of Activity:
+432 p: Figure 6. Group consultation and discussion with the instructor.
+433 p: [Insert photo/screenshot of consultation]
+434 p: Output/Result:
+435 p: Based on the feedback received, the group revised [specific part of the proposal] to improve its relevance, feasibility, and alignment with the assigned topic.
+437 p: EXAMPLE 7 – PROPOSAL DEVELOPMENT
+438 p: Activity Title:
+439 p: Proposal Writing and Documentation
+440 p: Description:
+441 p: The group worked collaboratively on the preparation of the enterprise system proposal. Members were assigned different sections while maintaining communication to ensure that all sections were connected and consistent with the proposed system.
+442 p: Proof of Activity:
+443 p: Figure 7. Group members working on the enterprise system proposal.
+444 p: [Insert photo/screenshot of members working on the document]
+445 p: Output/Result:
+446 p: The group completed and consolidated the different sections of the proposal into one final document.
+448 p: EXAMPLE 8 – PRESENTATION PREPARATION
+449 p: Activity Title:
+450 p: Presentation Preparation and Rehearsal
+451 p: Description:
+452 p: The group conducted a rehearsal to prepare for the presentation of the enterprise system proposal. Members practiced explaining the organizational problem, proposed system, business process integration, system integration, expected benefits, and implementation plan.
+453 p: Proof of Activity:
+454 p: Figure 8. Group members during the presentation preparation and rehearsal.
+455 p: [Insert photo/screenshot]
+456 p: Output/Result:
+457 p: The group improved the presentation flow, assigned presentation roles, and identified areas that required further clarification before the final presentation.
+459 p: PROOF OF ACTIVITY CHECKLIST
+460 p: Each group should provide documentation for the activities that are applicable to their project.
+461 tbl: Activity | Proof Required | Completed | Project brainstorming | Photo/Screenshot | ☐ | Topic/problem identification | Photo/Screenshot | ☐ | Information gathering | Photo/Screenshot | ☐ | Organization analysis | Photo/Screenshot | ☐ | Business process analysis | Photo/Screenshot | ☐ | System planning/design | Photo/Screenshot | ☐ | Data/system integration planning | Photo/Screenshot | ☐ | Instructor consultation | Photo/Screenshot | ☐ | Proposal development | Photo/Screenshot | ☐ | Presentation preparation | Photo/Screenshot | ☐ | Final presentation | Photo/Screenshot | ☐
+463 p: Note: |  Not all activities will apply to every group. Groups should document the activities that they  | actually performed | .
+465 p: PHOTO AND SCREENSHOT REQUIREM | ENTS
+470 p: FINAL REMINDERS
+471 p: Before submitting, make sure that:
+472 p: The proposed system directly addresses the  | organizational problem | .
+473 p: The assigned focus area is clearly applied to the proposed system.
+474 p: Business processes and data are properly connected.
+475 p: Sections are written mainly in  | narrative/paragraph form | .
+476 p: Claims and important information are supported by appropriate references.
+477 p: The proposal is realistic and feasible.
+478 p: The proposed system is not merely a simple standalone application but demonstrates  | enterprise-level integration |  where appropriate.
+479 p: Governance, ethics, legal concerns, and digital transformation are discussed  | only when applicable | .
+480 p: KPIs are measurable and connected to the project's objectives.
+481 p: The implementation plan is realistic.
+482 p: References follow  | APA 7th Edition | .
+483 p: All group members contribute to the development and presentation of the proposal.
+484 p: KEY PRINCIPLE
+485 p: Do not simply describe a system. Explain how the system will solve an organizational problem, integrate business processes and data, support users and decision-makers, and create measurable organizational value.

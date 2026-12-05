@@ -1,0 +1,4 @@
+<section class="kpi-grid finance-totals" aria-label="Collection and remittance totals">
+  {% for key, label, hint in [('confirmed','Confirmed collections','Payments confirmed by the issuing office'),('received','Acknowledged by treasuries','Supported by recorded references'),('balance','Awaiting acknowledgment','Allocated shares still outstanding'),('unallocated','Unallocated / unapplied funds','Collection details or excess payment to reconcile')] %}
+  <article><div><small>{{ label }}</small><strong>₱{{ '{:,.2f}'.format(totals[key]) }}</strong><em>{{ hint }}</em></div></article>{% endfor %}
+</section>

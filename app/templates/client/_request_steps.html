@@ -1,0 +1,7 @@
+{% macro request_steps(current_step) %}
+<ol class="request-steps" aria-label="Request processing steps">
+  {% for label in ['Select issuing Office', 'Enter details', 'Review & submit', 'Office processing', 'Issuance'] %}
+  <li class="{{ 'active' if loop.index == current_step }}{{ ' complete' if loop.index < current_step }}" data-request-step="{{ loop.index }}" {% if loop.index == current_step %}aria-current="step"{% endif %}><span>{{ loop.index }}</span>{{ label }}</li>
+  {% endfor %}
+</ol>
+{% endmacro %}

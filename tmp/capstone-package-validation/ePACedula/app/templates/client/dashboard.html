@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% from 'components/forms.html' import status_badge, empty_state %}
+{% from 'components/icons.html' import icon %}
+{% block title %}Client dashboard{% endblock %}
+{% block content %}
+<div class="client-wrap">
+  <section class="welcome-panel">
+    <div><span class="eyebrow light">Client workspace</span><h1>Good day, {{ current_user.first_name }}.</h1><p>Track your requests, complete payments, and download issued certificates.</p></div>
+    <a class="button accent large" href="{{ url_for('client.new_application') }}">{{ icon('plus', 'button-icon', 18) }} Request eCedula</a>
+  </section>
+  <nav class="client-subnav"><a class="active" href="{{ url_for('client.dashboard') }}">Overview</a><a href="{{ url_for('client.applications') }}">My applications</a><a href="{{ url_for('client.cedulas') }}">My eCedulas</a><a href="{{ url_for('client.payments') }}">Payments</a><a href="{{ url_for('client.profile') }}">Profile</a><a href="{{ url_for('client.help_page') }}">Help</a></nav>
+  <section class="kpi-grid">
+  <article><span class="kpi-icon blue">{{ icon('file-text') }}</span><div><small>My applications</small><strong>{{ counts.applications }}</strong><em>All your requests</em></div></article>
+  <article><span class="kpi-icon amber">{{ icon('clock-3') }}</span><div><small>In progress</small><strong>{{ counts.progress }}</strong><em>Review or processing</em></div></article>
+  <article><span class="kpi-icon green">{{ icon('badge-check') }}</span><div><small>Issued eCedulas</small><strong>{{ counts.issued }}</strong><em>Your digital certificates</em></div></article>
+  <article><span class="kpi-icon blue">{{ icon('wallet-cards') }}</span><div><small>Awaiting payment</small><strong>{{ counts.payment }}</strong><em>Office instructions ready</em></div></article>
+  </section><div class="dashboard-grid">
+    <section class="content-panel span-2">
+      <div class="panel-heading"><div><span class="eyebrow">Active work</span><h2>Recent applications</h2></div><a href="{{ url_for('client.applications') }}">View all {{ icon('arrow-right', 'inline-icon', 16) }}</a></div>
+      {% if applications %}<div class="record-list">{% for item in applications %}<a class="record-row" href="{{ url_for('client.application_detail', application_id=item.id) }}"><span class="record-icon">{{ icon('file-text') }}</span><span class="record-main"><strong>{{ item.reference_number }}</strong><small>{{ item.purpose }} · {{ item.created_at.strftime('%b %d, %Y') }}</small></span>{{ status_badge(item.status) }}<span class="chevron">{{ icon('chevron-right', 'ui-icon', 17) }}</span></a>{% endfor %}</div>{% else %}{{ empty_state('No applications yet', 'Create your first request and send it to your issuing office.', url_for('client.new_application'), 'Create request') }}{% endif %}
+    </section>
+    <aside class="content-panel">
+      <div class="panel-heading"><div><span class="eyebrow">Quick actions</span><h2>What would you like to do?</h2></div></div>
+      <div class="quick-actions">
+        <a href="{{ url_for('client.new_application') }}"><span>{{ icon('plus') }}</span><div><strong>New request</strong><small>Create and review a draft</small></div>{{ icon('chevron-right', 'action-chevron', 17) }}</a>
+        <a href="{{ url_for('verifier.index') }}"><span>{{ icon('hash') }}</span><div><strong>Verify eCedula</strong><small>Enter a printed serial number</small></div>{{ icon('chevron-right', 'action-chevron', 17) }}</a>
+        <a href="{{ url_for('client.profile') }}"><span>{{ icon('user-round') }}</span><div><strong>Update profile</strong><small>Keep contact details current</small></div>{{ icon('chevron-right', 'action-chevron', 17) }}</a>
+      </div>
+    </aside>
+    <section class="content-panel">
+      <div class="panel-heading"><div><span class="eyebrow">Documents</span><h2>Issued eCedulas</h2></div></div>
+      {% if issued %}<div class="document-stack">{% for record in issued[:3] %}<div class="document-card"><span class="document-mark">{{ icon('badge-check') }}</span><div><span>eCedula</span><strong>{{ record.reference_number }}</strong><small>Issued {{ record.issue_date.strftime('%b %d, %Y') }}</small></div>{{ status_badge(record.status) }}<a class="button small secondary" href="{{ url_for('client.download_cedula', record_id=record.id) }}">{{ icon('download', 'button-icon', 16) }} Download PDF</a></div>{% endfor %}</div>{% else %}{{ empty_state('No issued documents', 'Your approved and issued eCedulas will appear here.') }}{% endif %}
+    </section>
+    <section class="content-panel span-2">
+      <div class="panel-heading"><div><span class="eyebrow">Activity</span><h2>Latest updates</h2></div></div>
+      {% if notifications %}<div class="timeline compact">{% for n in notifications %}<div><i></i><span><strong>{{ n.title }}</strong><small>{{ n.message }}</small></span><time>{{ n.created_at.strftime('%b %d') }}</time></div>{% endfor %}</div>{% else %}<p class="muted">No notifications yet.</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
